@@ -62,7 +62,7 @@ const projects = [
 
     github: "https://github.com/t-s-8/Mind-Garden",
 
-    live: "#",
+    live: "https://mind-garden-1.onrender.com",
   },
 ];
 
