@@ -35,12 +35,12 @@ const projects = [
   {
     id: "02",
 
-    title: "Mind Tree",
+    title: "Mind Garden",
 
     subtitle: "AI Powered Journaling",
 
     description:
-      "Mind Tree is an AI-powered journaling platform that transforms daily thoughts into a growing virtual tree. It encourages consistency, self-reflection, and emotional awareness through AI-driven analysis and beautiful visual feedback.",
+      "Mind Garden is an AI-powered journaling platform that transforms daily thoughts into a growing virtual tree. It encourages consistency, self-reflection, and emotional awareness through AI-driven analysis and beautiful visual feedback.",
 
     image: "/projects/mind-tree.png",
 
