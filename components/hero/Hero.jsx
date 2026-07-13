@@ -7,6 +7,7 @@ import GridBackground from "../background/GridBackground";
 
 import HeroText from "./HeroText";
 import PortraitCard from "./PortraitCard";
+import ScrollIndicator from "./ScrollIndicator";
 
 export default function Hero() {
   return (
@@ -102,6 +103,7 @@ export default function Hero() {
           <PortraitCard />
         </motion.div>
       </div>
+
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Section from "../ui/Section";
 import SectionTitle from "../ui/SectionTitle";
 import GlassCard from "../ui/GlassCard";
-import { Mail, Download, MapPin } from "lucide-react";
+import { Mail, Download, MapPin, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const contacts = [
@@ -66,7 +66,7 @@ export default function Contact() {
 
       {/* Cards */}
 
-      <div className="mt-20 grid gap-6 md:grid-cols-2">
+      <div className="mt-20 grid gap-6 sm:grid-cols-2">
         {contacts.map((item) => {
           const Icon = item.icon;
 
@@ -76,45 +76,55 @@ export default function Contact() {
               href={item.href}
               target={item.href.startsWith("http") ? "_blank" : "_self"}
               rel="noopener noreferrer"
+              download={item.title === "Resume" ? "Tushar_Salampuria_Resume.pdf" : undefined}
               whileHover={{
-                y: -8,
-                scale: 1.02,
+                y: -6,
               }}
               transition={{
                 type: "spring",
-                stiffness: 300,
+                stiffness: 260,
                 damping: 20,
               }}
+              className="group block rounded-[32px] h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               <GlassCard
                 className="
-                  group
+                  relative
                   flex
-                  items-center
+                  h-full
+                  flex-col
                   justify-between
-                  rounded-3xl
-                  p-8
+                  rounded-[32px]
+                  p-6
+                  sm:p-8
                   transition-all
                   duration-300
                   hover:border-blue-500/30
                   hover:bg-white/[0.05]
                 "
               >
-                <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-blue-400">
+                {/* Text Content */}
+                <div className="w-full">
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold">
                     {item.title}
                   </p>
 
-                  <p className="mt-3 text-xl font-medium text-white">
+                  <h4 className="mt-4 text-base sm:text-lg md:text-xl font-medium text-white break-all leading-normal">
                     {item.value}
-                  </p>
+                  </h4>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 transition group-hover:scale-110 group-hover:border-blue-500/30">
-                  <Icon
-                    size={26}
-                    className="text-blue-400"
-                  />
+                {/* Footer details: Icon & Arrow */}
+                <div className="mt-8 flex items-center justify-between w-full">
+                  {/* Small Icon at bottom left */}
+                  <div className="text-zinc-400 transition-all duration-300 group-hover:text-blue-400 group-hover:translate-x-1 flex items-center justify-center">
+                    <Icon size={18} />
+                  </div>
+
+                  {/* Arrow Indicator at bottom right */}
+                  <div className="text-zinc-500 opacity-0 transform -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-blue-400 flex items-center justify-center">
+                    <ArrowUpRight size={18} />
+                  </div>
                 </div>
               </GlassCard>
             </motion.a>

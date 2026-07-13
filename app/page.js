@@ -1,5 +1,4 @@
 import Hero from "@/components/hero/Hero";
-import Story from "@/components/about/About";
 import Specifications from "@/components/specs/Specifications";
 import FeaturedBuilds from "@/components/projects/FeaturedBuilds";
 import Journey from "@/components/timeline/Journey";
@@ -12,27 +11,29 @@ import About from "@/components/about/About";
 export default function Home() {
   return (
     <>
-      <Hero />
+      <main className="flex-grow">
+        <Hero />
 
-      <FadeInSection>
-        <About />
-      </FadeInSection>
+        <FadeInSection>
+          <About />
+        </FadeInSection>
 
-      <FadeInSection>
-        <Specifications />
-      </FadeInSection>
+        <FadeInSection>
+          <Specifications />
+        </FadeInSection>
 
-      <FadeInSection>
-        <FeaturedBuilds />
-      </FadeInSection>
+        <FadeInSection>
+          <FeaturedBuilds />
+        </FadeInSection>
 
-      <FadeInSection>
-        <Journey />
-      </FadeInSection>
+        <FadeInSection>
+          <Journey />
+        </FadeInSection>
 
-      <FadeInSection>
-        <Contact />
-      </FadeInSection>
+        <FadeInSection>
+          <Contact />
+        </FadeInSection>
+      </main>
 
       <Footer />
     </>

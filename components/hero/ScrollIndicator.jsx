@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 export default function ScrollIndicator() {
   return (
     <motion.div
+      aria-hidden="true"
       animate={{ y: [0, 10, 0] }}
       transition={{
         repeat: Infinity,

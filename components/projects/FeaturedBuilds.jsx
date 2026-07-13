@@ -15,7 +15,7 @@ export default function FeaturedBuilds() {
         description="A selection of projects that reflect how I approach engineering, design, and problem-solving."
       />
 
-      <div className="mt-24 space-y-32">
+      <div className="mt-16 sm:mt-24 space-y-20 sm:space-y-32">
         {projects.map((project, index) => (
          <ProjectShowcase
           key={project.title}

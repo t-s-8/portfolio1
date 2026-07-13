@@ -112,7 +112,7 @@ export default function PortraitCard() {
         {/* Glow */}
 
         <motion.div
-          className="absolute -inset-8 rounded-[50px] bg-gradient-to-r from-blue-500/20 via-cyan-500/10 to-violet-500/20 blur-[90px]"
+          className="pointer-events-none absolute -inset-8 rounded-[50px] bg-gradient-to-r from-blue-500/20 via-cyan-500/10 to-violet-500/20 blur-[90px]"
           style={{
             x: smoothRotateY,
             y: smoothRotateX,
@@ -121,7 +121,7 @@ export default function PortraitCard() {
 
         {/* Card */}
 
-        <div className="relative h-[560px] w-[380px] overflow-hidden rounded-[42px] border border-blue-500/20 bg-white/[0.03] backdrop-blur-xl">
+        <div className="relative h-[480px] w-[320px] xs:h-[520px] xs:w-[350px] sm:h-[560px] sm:w-[380px] overflow-hidden rounded-[32px] sm:rounded-[42px] border border-blue-500/20 bg-white/[0.03] backdrop-blur-xl">
 
           {/* Image */}
 
@@ -152,21 +152,21 @@ export default function PortraitCard() {
 
           {/* Border */}
 
-          <div className="absolute inset-0 rounded-[42px] border border-white/10" />
+          <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] border border-white/10" />
 
           {/* Text */}
 
-          <div className="absolute bottom-8 left-8">
+          <div className="absolute bottom-6 left-6 xs:bottom-8 xs:left-8">
 
-            <p className="text-xs uppercase tracking-[0.45em] text-blue-400">
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.35em] sm:tracking-[0.45em] text-blue-400">
               OPEN TO WORK
             </p>
 
-            <h2 className="mt-2 text-3xl font-semibold text-white">
+            <h2 className="mt-1 xs:mt-2 text-2xl xs:text-3xl font-semibold text-white">
               For Internships
             </h2>
 
-            <p className="mt-2 text-zinc-300">
+            <p className="mt-1 xs:mt-2 text-xs sm:text-sm text-zinc-300">
               Full Stack Developer • CSE Student
             </p>
 

@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function TimelineItem({
   year,
@@ -8,8 +11,56 @@ export default function TimelineItem({
   description,
   isLast,
 }) {
+  const containerRef = useRef(null);
+  const dotRef = useRef(null);
+  const lineRef = useRef(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    let ctx = gsap.context(() => {
+      if (lineRef.current) {
+        gsap.fromTo(
+          lineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            transformOrigin: "top center",
+            ease: "none",
+            scrollTrigger: {
+              trigger: lineRef.current,
+              start: "top 70%",
+              end: "bottom 70%",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (dotRef.current) {
+        gsap.fromTo(
+          dotRef.current,
+          { scale: 0.8, opacity: 0.5 },
+          {
+            scale: 1.25,
+            opacity: 1,
+            duration: 0.4,
+            scrollTrigger: {
+              trigger: dotRef.current,
+              start: "top 70%",
+              toggleActions: "play reverse play reverse",
+            },
+          }
+        );
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <motion.div
+      ref={containerRef}
       initial={{
         opacity: 0,
         x: -40,
@@ -22,7 +73,7 @@ export default function TimelineItem({
       transition={{
         duration: 0.7,
       }}
-      className="relative flex gap-10"
+      className="relative flex gap-4 sm:gap-10"
     >
       {/* Timeline */}
 
@@ -30,7 +81,7 @@ export default function TimelineItem({
 
         {/* Dot */}
 
-        <div className="relative">
+        <div ref={dotRef} className="relative origin-center">
 
           <div className="absolute inset-0 rounded-full bg-blue-500 blur-lg opacity-70" />
 
@@ -41,7 +92,10 @@ export default function TimelineItem({
         {/* Line */}
 
         {!isLast && (
-          <div className="mt-3 h-full w-px bg-gradient-to-b from-blue-500 via-blue-400/40 to-transparent" />
+          <div 
+            ref={lineRef}
+            className="mt-3 h-full w-[2px] bg-gradient-to-b from-blue-500 via-blue-400/40 to-transparent origin-top scale-y-0" 
+          />
         )}
 
       </div>
@@ -53,26 +107,28 @@ export default function TimelineItem({
           y: -6,
         }}
         className="
-          mb-16
+          mb-10
+          sm:mb-16
           w-full
           rounded-3xl
           border
           border-white/10
           bg-white/[0.03]
-          p-8
+          p-6
+          sm:p-8
           backdrop-blur-xl
           transition
         "
       >
-        <p className="text-sm font-semibold tracking-[0.35em] text-blue-400">
+        <p className="text-xs sm:text-sm font-semibold tracking-[0.35em] text-blue-400">
           {year}
         </p>
 
-        <h3 className="mt-4 text-3xl font-semibold text-white">
+        <h3 className="mt-3 sm:mt-4 text-xl xs:text-2xl sm:text-3xl font-semibold text-white">
           {title}
         </h3>
 
-        <p className="mt-5 leading-8 text-zinc-400">
+        <p className="mt-3 sm:mt-5 text-sm sm:text-base leading-relaxed sm:leading-8 text-zinc-400">
           {description}
         </p>
 

@@ -8,7 +8,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative py-32 lg:py-40 ${className}`}
+      className={`relative py-20 lg:py-24 ${className}`}
     >
       <Container>{children}</Container>
     </section>

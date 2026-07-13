@@ -9,10 +9,10 @@ export default function HeroText() {
 
       {/* Label */}
 
-      <div className="mb-8 flex items-center justify-center gap-4 lg:justify-start">
-        <div className="h-px w-16 bg-blue-500"></div>
+      <div className="mb-8 flex items-center justify-center gap-3 xs:gap-4 lg:justify-start">
+        <div className="hidden xs:block h-px w-12 sm:w-16 bg-blue-500"></div>
 
-        <p className="text-xs font-medium uppercase tracking-[0.45em] text-blue-400">
+        <p className="text-[10px] xs:text-xs font-medium uppercase tracking-[0.25em] xs:tracking-[0.45em] text-blue-400">
           FULL STACK DEVELOPER • CSE STUDENT
         </p>
       </div>
@@ -25,11 +25,11 @@ export default function HeroText() {
         transition={{ duration: 0.8 }}
         className="leading-[0.92]"
       >
-        <span className="block text-4xl font-light tracking-tight sm:text-5xl lg:text-6xl">
+        <span className="block text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
           TUSHAR
         </span>
 
-        <span className="block bg-gradient-to-r from-white via-white to-blue-400 bg-clip-text text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl xl:text-8xl">
+        <span className="block bg-gradient-to-r from-white via-white to-blue-400 bg-clip-text text-4xl xs:text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight text-transparent">
           SALAMPURIA
         </span>
       </motion.h1>
@@ -43,7 +43,7 @@ export default function HeroText() {
           duration: 0.8,
           delay: 0.15,
         }}
-        className="mt-8 max-w-lg text-base leading-8 text-zinc-400 sm:text-lg"
+        className="mt-8 max-w-lg text-sm xs:text-base leading-7 xs:leading-8 text-zinc-400 sm:text-lg"
       >
         Computer Science student at{" "}
         <span className="font-medium text-white">
@@ -67,13 +67,13 @@ export default function HeroText() {
           mt-12
           flex
           flex-col
-          items-center
-          gap-4
-
+          items-stretch
+          xs:items-center
           sm:flex-row
           sm:justify-center
-
           lg:justify-start
+          gap-4
+          w-full
         "
       >
         <Button href="#projects">
