@@ -8,7 +8,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`relative py-20 lg:py-24 ${className}`}
+      className={`relative py-20 lg:py-24 overflow-hidden ${className}`}
     >
       <Container>{children}</Container>
     </section>

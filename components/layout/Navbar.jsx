@@ -50,7 +50,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <>
+    <div className="fixed left-1/2 top-6 z-50 -translate-x-1/2 w-full max-w-md px-4 flex flex-col gap-3 items-center pointer-events-none">
       <motion.nav
         initial={{
           opacity: 0,
@@ -64,7 +64,7 @@ export default function Navbar() {
           duration: 0.9,
           ease: "easeOut",
         }}
-        className="fixed left-1/2 top-6 z-50 -translate-x-1/2 w-max max-w-[calc(100%-2rem)]"
+        className="w-max max-w-full pointer-events-auto"
       >
         <div
           className="
@@ -178,13 +178,13 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: -20, x: "-50%" }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="
-              fixed left-1/2 top-24 z-40
-              flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2
+              w-full
+              flex
               flex-col gap-2
               rounded-[2rem]
               border border-white/10
@@ -193,6 +193,7 @@ export default function Navbar() {
               backdrop-blur-2xl
               shadow-[0_20px_80px_rgba(0,0,0,0.6)]
               lg:hidden
+              pointer-events-auto
             "
           >
             {navLinks.map((link, idx) => {
@@ -239,6 +240,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

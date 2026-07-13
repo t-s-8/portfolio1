@@ -8,7 +8,7 @@ import journey from "./journeyData";
 export default function Journey() {
   return (
     <Section id="journey">
-        <div className="pointer-events-none absolute left-1/2 top-40 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-500/5 blur-[150px]" />
+        <div className="pointer-events-none absolute left-1/2 top-40 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] -translate-x-1/2 rounded-full bg-blue-500/5 blur-[100px] sm:blur-[150px]" />
 
       <SectionTitle
         eyebrow="MY JOURNEY"
