@@ -1,14 +1,31 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 export default function Magnetic({ children, range = 50, strength = 0.35 }) {
   const ref = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    setCanHover(mediaQuery.matches);
+
+    const handleChange = (e) => setCanHover(e.matches);
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener("change", handleChange);
+      return () => mediaQuery.removeEventListener("change", handleChange);
+    } else if (mediaQuery.addListener) {
+      mediaQuery.addListener(handleChange);
+      return () => mediaQuery.removeListener(handleChange);
+    }
+  }, []);
 
   const handleMouseMove = (e) => {
-    if (!ref.current) return;
+    if (!canHover || !ref.current) return;
 
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
@@ -32,6 +49,7 @@ export default function Magnetic({ children, range = 50, strength = 0.35 }) {
   };
 
   const handleMouseLeave = () => {
+    if (!canHover) return;
     setPosition({ x: 0, y: 0 });
   };
 
@@ -42,7 +60,7 @@ export default function Magnetic({ children, range = 50, strength = 0.35 }) {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ x, y }}
+      animate={canHover ? { x, y } : { x: 0, y: 0 }}
       transition={{
         type: "spring",
         stiffness: 150,

@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-black"
+      className="relative flex min-h-screen flex-col justify-center py-20 lg:py-0 items-center overflow-hidden bg-black"
     >
       {/* Background */}
       <BackgroundGlow />
@@ -23,38 +23,25 @@ export default function Hero() {
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/5 blur-[180px]" />
 
       {/* Hero Content */}
-
       <div
         className="
           relative z-10
           mx-auto
-          flex
+          grid
           w-full
           max-w-7xl
-          flex-col-reverse
+          grid-cols-1
+          lg:grid-cols-12
+          gap-8
+          lg:gap-12
           items-center
-          justify-center
-
-          gap-14
-
           px-6
-          pt-32
-          pb-16
-
           sm:px-8
           md:px-10
-          md:gap-16
-
-          lg:flex-row
-          lg:justify-between
-          lg:gap-20
           lg:px-12
-
-          xl:gap-28
         "
       >
-        {/* Left */}
-
+        {/* Left / HeroText */}
         <motion.div
           initial={{
             opacity: 0,
@@ -68,13 +55,12 @@ export default function Hero() {
             duration: 0.9,
             ease: "easeOut",
           }}
-          className="w-full max-w-xl"
+          className="order-1 lg:col-span-7 w-full"
         >
           <HeroText />
         </motion.div>
 
-        {/* Right */}
-
+        {/* Right / PortraitCard */}
         <motion.div
           initial={{
             opacity: 0,
@@ -98,12 +84,11 @@ export default function Hero() {
               ease: "easeInOut",
             },
           }}
-          className="flex justify-center"
+          className="order-2 lg:col-span-5 flex justify-center w-full"
         >
           <PortraitCard />
         </motion.div>
       </div>
-
     </section>
   );
 }

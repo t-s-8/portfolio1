@@ -1,6 +1,6 @@
 export default function GridBackground() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-20">
+    <div className="pointer-events-none overflow-hidden absolute inset-0 max-w-full opacity-20">
 
       {/* Vertical Lines */}
       <div

@@ -9,6 +9,8 @@ export default function useMousePosition() {
   });
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const move = (e) => {
       setMouse({
         x: e.clientX,
@@ -18,7 +20,9 @@ export default function useMousePosition() {
 
     window.addEventListener("mousemove", move);
 
-    return () => window.removeEventListener("mousemove", move);
+    return () => {
+      window.removeEventListener("mousemove", move);
+    };
   }, []);
 
   return mouse;

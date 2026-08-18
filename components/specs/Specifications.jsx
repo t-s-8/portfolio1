@@ -39,7 +39,7 @@ export default function Specifications() {
   }, []);
 
   return (
-    <Section className="bg-black" id="specifications">
+    <Section className="bg-black" id="specs">
 
       <SectionTitle
         eyebrow="SPECIFICATIONS"
@@ -49,11 +49,11 @@ export default function Specifications() {
 
       <div 
         ref={containerRef}
-        className="mt-16 sm:mt-20 grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-14 sm:mt-20 grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 min-w-0"
       >
 
         {specs.map((spec) => (
-          <div key={spec.title} className="spec-card-wrapper opacity-0">
+          <div key={spec.title} className="spec-card-wrapper opacity-0 min-w-0">
             <SpecCard {...spec} />
           </div>
         ))}

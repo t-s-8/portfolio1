@@ -72,27 +72,28 @@ export default function ProjectShowcase({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
+      className="min-w-0 w-full"
     >
-      <GlassCard className="overflow-hidden">
+      <GlassCard className="overflow-hidden min-w-0">
 
         <div
           ref={containerRef}
-          className={`grid items-center gap-6 lg:gap-12 lg:grid-cols-2 ${
+          className={`grid grid-cols-1 lg:grid-cols-2 items-center gap-6 lg:gap-12 w-full min-w-0 ${
             reverse ? "lg:[&>*:first-child]:order-2" : ""
           }`}
         >
           {/* Image */}
 
-          <div className="relative min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] overflow-hidden w-full">
+          <div className="relative aspect-video w-full min-h-[240px] sm:min-h-[320px] lg:min-h-[440px] overflow-hidden">
             <div
               ref={imageRef}
-              className="absolute inset-0 h-[124%] w-full -top-[12%]"
+              className="absolute inset-0 h-[120%] w-full -top-[10%]"
             >
               <Image
                 src={image}
                 alt={title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 600px"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
@@ -102,33 +103,33 @@ export default function ProjectShowcase({
 
           <div 
             ref={contentRef}
-            className="flex flex-col justify-center p-6 sm:p-10 lg:p-14"
+            className="flex flex-col justify-center p-6 sm:p-10 lg:p-14 min-w-0"
           >
 
             <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] sm:tracking-[0.4em] text-blue-400 opacity-0">
               {subtitle}
             </p>
 
-            <h3 className="mt-3 sm:mt-5 text-3xl xs:text-4xl sm:text-5xl font-bold leading-tight lg:text-7xl opacity-0">
+            <h3 className="mt-3 sm:mt-5 text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight opacity-0 break-words">
               {title}
             </h3>
 
-            <p className="mt-4 sm:mt-8 text-sm sm:text-base leading-7 sm:leading-8 text-zinc-400 opacity-0">
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed sm:leading-8 text-zinc-400 opacity-0 break-words">
               {description}
             </p>
 
             {/* Features */}
 
-            <div className="mt-6 sm:mt-10 space-y-3 sm:space-y-4 opacity-0">
+            <div className="mt-6 sm:mt-8 space-y-2.5 sm:space-y-3.5 opacity-0 min-w-0">
 
               {features?.map((feature) => (
                 <div
                   key={feature}
-                  className="flex items-center gap-3 text-zinc-300 text-sm sm:text-base"
+                  className="flex items-center gap-3 text-zinc-300 text-sm sm:text-base min-w-0"
                 >
                   <span className="h-2 w-2 rounded-full bg-blue-400 flex-shrink-0" />
 
-                  <span>{feature}</span>
+                  <span className="break-words">{feature}</span>
                 </div>
               ))}
 
@@ -136,12 +137,12 @@ export default function ProjectShowcase({
 
             {/* Tech Stack */}
 
-            <div className="mt-6 sm:mt-10 flex flex-wrap gap-2 sm:gap-3 opacity-0">
+            <div className="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-2.5 opacity-0 min-w-0">
 
               {tech.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-blue-300"
+                  className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm text-blue-300 whitespace-nowrap"
                 >
                   {item}
                 </span>
@@ -151,7 +152,7 @@ export default function ProjectShowcase({
 
             {/* Buttons */}
 
-            <div className="mt-8 sm:mt-12 flex flex-col xs:flex-row gap-4 w-full opacity-0">
+            <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4 w-full opacity-0">
 
               {live && live !== "#" && (
                 <Button href={live}>

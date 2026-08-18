@@ -16,15 +16,15 @@ export default function Journey() {
        description="Every project, challenge and milestone has helped shape the developer I'm becoming."
       />
 
-      <div className="mx-auto mt-24 max-w-4xl">
-      {journey.map((item, index) => (
-        <TimelineItem
-         key={item.year + item.title}
-          {...item}
-           isLast={index === journey.length - 1}
-       />
-       ))}
-         </div>
+      <div className="mx-auto mt-16 sm:mt-24 max-w-4xl px-2 sm:px-4">
+        {journey.map((item, index) => (
+          <TimelineItem
+            key={item.year + item.title}
+            {...item}
+            isLast={index === journey.length - 1}
+          />
+        ))}
+      </div>
 
     </Section>
   );

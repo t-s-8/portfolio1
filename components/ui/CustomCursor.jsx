@@ -19,9 +19,16 @@ export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     // Disable custom cursor on touch devices / devices without fine pointer
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-    if (isTouchDevice) {
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const isTouchDevice =
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia("(pointer: coarse)").matches;
+
+    if (!hasFinePointer || isTouchDevice) {
       return;
     }
 
@@ -48,7 +55,7 @@ export default function CustomCursor() {
         x: springX,
         y: springY,
       }}
-      className="pointer-events-none fixed left-0 top-0 z-[999] h-6 w-6 rounded-full border border-blue-400/70"
+      className="pointer-events-none fixed left-0 top-0 z-[999] hidden md:block h-6 w-6 rounded-full border border-blue-400/70"
     />
   );
 }

@@ -121,7 +121,7 @@ export default function PortraitCard() {
 
         {/* Card */}
 
-        <div className="relative h-[480px] w-[320px] xs:h-[520px] xs:w-[350px] sm:h-[560px] sm:w-[380px] overflow-hidden rounded-[32px] sm:rounded-[42px] border border-blue-500/20 bg-white/[0.03] backdrop-blur-xl">
+        <div className="relative w-full max-w-sm sm:max-w-md mx-auto aspect-[4/5] lg:aspect-auto lg:h-[560px] lg:w-[380px] overflow-hidden rounded-[32px] sm:rounded-[42px] border border-blue-500/20 bg-white/[0.03] backdrop-blur-xl">
 
           {/* Image */}
 
