@@ -41,31 +41,31 @@
       "sectionTop": 76,
       "delta": 4,
       "scrollY": 824,
-      "maxScroll": 5575,
+      "maxScroll": 5800,
       "pass": true
     },
     "#stack": {
       "navBottom": 72,
-      "sectionTop": 75.92,
-      "delta": 3.92,
-      "scrollY": 3820,
-      "maxScroll": 5575,
+      "sectionTop": 75.5,
+      "delta": 3.5,
+      "scrollY": 4045,
+      "maxScroll": 5800,
       "pass": true
     },
     "#about": {
       "navBottom": 72,
-      "sectionTop": 76.31,
-      "delta": 4.31,
-      "scrollY": 4704,
-      "maxScroll": 5575,
+      "sectionTop": 75.89,
+      "delta": 3.89,
+      "scrollY": 4929,
+      "maxScroll": 5800,
       "pass": true
     },
     "#contact": {
       "navBottom": 72,
-      "sectionTop": 76.45,
-      "delta": 4.45,
-      "scrollY": 5551,
-      "maxScroll": 5575,
+      "sectionTop": 76.03,
+      "delta": 4.03,
+      "scrollY": 5776,
+      "maxScroll": 5800,
       "pass": true
     }
   },
@@ -117,18 +117,8 @@
         "opacity": 1,
         "visibility": "visible",
         "display": "block",
-        "width": 244,
-        "height": 31,
-        "visible": true
-      },
-      {
-        "name": "AirPilot",
-        "found": true,
-        "opacity": 1,
-        "visibility": "visible",
-        "display": "block",
-        "width": 244,
-        "height": 31,
+        "width": 555,
+        "height": 54,
         "visible": true
       }
     ],
@@ -210,7 +200,7 @@
     "glow-portrait-tilt-reflection.png",
     "glow-button-bloom.png",
     "glow-work-spotlight-progress.png",
-    "work-compact-1440.png",
+    "work-lexindia-1440.png",
     "nav-mobile-open-390.png"
   ],
   "links": [
@@ -251,21 +241,33 @@
       "pass": true
     },
     {
+      "url": "https://github.com/t-s-8/wardro",
+      "status": 200,
+      "finalUrl": "https://github.com/t-s-8/wardro",
+      "pass": true
+    },
+    {
       "url": "https://mind-garden-1.onrender.com/",
       "status": 200,
       "finalUrl": "https://mind-garden-1.onrender.com/",
       "pass": true
     },
     {
-      "url": "https://lexindia-erur.onrender.com/",
+      "url": "https://github.com/t-s-8/Mind-Garden",
       "status": 200,
-      "finalUrl": "https://lexindia-erur.onrender.com/",
+      "finalUrl": "https://github.com/t-s-8/Mind-Garden",
       "pass": true
     },
     {
-      "url": "https://github.com/t-s-8/airpilot",
+      "url": "https://lexindia-erur.onrender.com/",
+      "status": 502,
+      "finalUrl": "https://lexindia-erur.onrender.com/",
+      "pass": false
+    },
+    {
+      "url": "https://github.com/t-s-8/lexindia",
       "status": 200,
-      "finalUrl": "https://github.com/t-s-8/airpilot",
+      "finalUrl": "https://github.com/t-s-8/lexindia",
       "pass": true
     },
     {

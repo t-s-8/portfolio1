@@ -54,7 +54,6 @@ const EXPECTED_PROJECTS = [
   "wardro",
   "Mind-Garden",
   "lexindia",
-  "AirPilot",
 ];
 
 async function waitFrames(page, count = 3) {
@@ -456,7 +455,7 @@ async function run() {
         report.screenshots.push("glow-work-spotlight-progress.png");
       }
 
-      // Compact Work rows screenshot (lexindia + AirPilot) using reduced-motion context (no Lenis lag)
+      // Fifth project (lexindia) primary entry screenshot using reduced-motion context (no Lenis lag)
       const cCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
       const cPage = await cCtx.newPage();
       await cPage.goto(BASE_URL, { waitUntil: "networkidle" });
@@ -464,13 +463,13 @@ async function run() {
         const articles = document.querySelectorAll("#work article");
         const fifth = articles[4];
         if (fifth) {
-          const top = Math.max(0, fifth.getBoundingClientRect().top + window.scrollY - 220);
+          const top = Math.max(0, fifth.getBoundingClientRect().top + window.scrollY - 96);
           window.scrollTo({ top, behavior: "instant" });
         }
       });
       await cPage.waitForTimeout(150);
-      await cPage.screenshot({ path: path.join(OUT_DIR, "work-compact-1440.png") });
-      report.screenshots.push("work-compact-1440.png");
+      await cPage.screenshot({ path: path.join(OUT_DIR, "work-lexindia-1440.png") });
+      report.screenshots.push("work-lexindia-1440.png");
       await cCtx.close();
 
       // Also check mobile menu drawer screenshot at 390

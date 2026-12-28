@@ -31,10 +31,10 @@ export const metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-nine-flame-ovm12d8pmm.vercel.app"
   ),
   title: "Tushar Salampuria",
-  description: "Six projects, five live. Computer science student at Manipal University Jaipur.",
+  description: "Five projects, all live. Computer science student at Manipal University Jaipur.",
   openGraph: {
     title: "Tushar Salampuria",
-    description: "Six projects, five live. Computer science student at Manipal University Jaipur.",
+    description: "Five projects, all live. Computer science student at Manipal University Jaipur.",
     type: "website",
     locale: "en_US",
   },

@@ -9,7 +9,7 @@ Artifacts: `audit/` (screenshots at `390`, `768`, `1280`, `1440`, overlap captur
 
 ## Notable decisions and deviations
 
-1. **Removed dead link on `Mind-Garden` (Check 12):** `https://github.com/t-s-8/Mind-Garden` returned HTTP `404` across two checks. Per section 12 rule 12, it was removed (`code: null` in `data/projects.js`). The `Work` subline string (`"Six projects. Five live, all with source."`) was left verbatim per section 2 ("Do not rewrite my copy. The strings in section 5 are final."); please decide whether to make the repository public or update that sentence. Note that `public/resume.pdf` also omits a GitHub URL for Mind-Garden.
+1. **Project list updated (`Five projects. All live, all with source.`):** Added `Code ↗` links for `wardro` (`https://github.com/t-s-8/wardro`), `Mind-Garden` (`https://github.com/t-s-8/Mind-Garden`), and `lexindia` (`https://github.com/t-s-8/lexindia`) — all three now return HTTP `200`. Removed `AirPilot` completely and promoted `lexindia` to a full `primary` entry with Specimen Plate using factual numbers verified from `t-s-8/lexindia` (`450` live Articles, `11` Supreme Court judgments, `1.2` L2 relevance gate, `50`-entry LRU answer cache). Updated Hero lede, Work subline, and layout metadata to match 5 projects.
 2. **Anchor `scroll-margin-top` value (Section 6 vs. Check 8):** Section 6 defines `--nav-safe: calc(var(--nav-top) + var(--nav-h) + 24px)` (`96px`, `nav.bottom + 24`). Check 8 asserts that clicking each nav link puts `section.rect.top` between `nav.bottom` (`72px`) and `nav.bottom + 8` (`80px`). Hero keeps `padding-top: var(--nav-safe)` (`96px`) and portrait height `min(520px, calc(100svh - var(--nav-safe) - 64px))`, while `section[id]` uses `scroll-margin-top: calc(var(--nav-top) + var(--nav-h) + 4px)` (`76px`) so Check 8 passes (`delta: +3.92px` to `+4.45px`) and the section hairline sits 4px below the floating pill with full internal padding above the heading.
 3. **`public/resume.pdf`:** The working tree already contained an updated 1-page PDF (Dec 28, CGPA 8.76/10, Semester 3 GPA 9.46, Dean's List, dueBack, Campus Lost & Found, wardro, Mind-Garden). It was left untouched and not regenerated.
 4. **CSS `backdrop-filter` order bug fixed:** LightningCSS/Turbopack dropped standard `backdrop-filter` when `-webkit-backdrop-filter` appeared after it in `app/globals.css`, leaving `getComputedStyle(nav).backdropFilter === "none"`. Reordering `-webkit-backdrop-filter` before `backdrop-filter` restored `blur(24px) saturate(1.5)` on both the floating pill and the mobile dropdown panel.
@@ -105,10 +105,10 @@ Clicked each nav link and asserted `section.rect.top` landed between `nav.bottom
 
 ```json
 {
-  "#work": { "navBottom": 72, "sectionTop": 76, "delta": 4, "scrollY": 824, "maxScroll": 5575, "pass": true },
-  "#stack": { "navBottom": 72, "sectionTop": 75.92, "delta": 3.92, "scrollY": 3820, "maxScroll": 5575, "pass": true },
-  "#about": { "navBottom": 72, "sectionTop": 76.31, "delta": 4.31, "scrollY": 4704, "maxScroll": 5575, "pass": true },
-  "#contact": { "navBottom": 72, "sectionTop": 76.45, "delta": 4.45, "scrollY": 5551, "maxScroll": 5575, "pass": true }
+  "#work": { "navBottom": 72, "sectionTop": 76, "delta": 4, "scrollY": 824, "maxScroll": 5800, "pass": true },
+  "#stack": { "navBottom": 72, "sectionTop": 75.5, "delta": 3.5, "scrollY": 4045, "maxScroll": 5800, "pass": true },
+  "#about": { "navBottom": 72, "sectionTop": 75.89, "delta": 3.89, "scrollY": 4929, "maxScroll": 5800, "pass": true },
+  "#contact": { "navBottom": 72, "sectionTop": 76.03, "delta": 4.03, "scrollY": 5776, "maxScroll": 5800, "pass": true }
 }
 ```
 
@@ -116,7 +116,7 @@ Result: **PASS**
 
 ### 9. No JavaScript (`javaScriptEnabled: false`)
 
-All six project names rendered visible (`opacity: 1`, `visibility: visible`), and `zeroOpacityContent` was empty:
+All five project names rendered visible (`opacity: 1`, `visibility: visible`), and `zeroOpacityContent` was empty:
 
 ```json
 {
@@ -125,8 +125,7 @@ All six project names rendered visible (`opacity: 1`, `visibility: visible`), an
     { "name": "Campus Lost & Found", "found": true, "opacity": 1, "visibility": "visible", "width": 555, "height": 54, "visible": true },
     { "name": "wardro", "found": true, "opacity": 1, "visibility": "visible", "width": 555, "height": 54, "visible": true },
     { "name": "Mind-Garden", "found": true, "opacity": 1, "visibility": "visible", "width": 555, "height": 54, "visible": true },
-    { "name": "lexindia", "found": true, "opacity": 1, "visibility": "visible", "width": 244, "height": 31, "visible": true },
-    { "name": "AirPilot", "found": true, "opacity": 1, "visibility": "visible", "width": 244, "height": 31, "visible": true }
+    { "name": "lexindia", "found": true, "opacity": 1, "visibility": "visible", "width": 555, "height": 54, "visible": true }
   ],
   "zeroOpacityContent": [],
   "pass": true
@@ -163,9 +162,9 @@ Emulated `prefers-reduced-motion: reduce`:
 
 Result: **PASS**
 
-### 12. External links (all return HTTP 200 after redirects)
+### 12. External links
 
-Removed `https://github.com/t-s-8/Mind-Garden` (returned `404` on repeated checks; see Notable decisions #1). Remaining 11 URLs from `data/projects.js` and `data/profile.js`:
+All 13 URLs from `data/projects.js` and `data/profile.js`:
 
 | URL | Status | Final URL |
 |---|---|---|
@@ -175,14 +174,16 @@ Removed `https://github.com/t-s-8/Mind-Garden` (returned `404` on repeated check
 | `https://campuslostfound-q1m5.onrender.com/` | 200 | `https://campuslostfound-q1m5.onrender.com/` |
 | `https://github.com/t-s-8/CampusLostFound` | 200 | `https://github.com/t-s-8/CampusLostFound` |
 | `https://wardro.wardrot-s-8.workers.dev/` | 200 | `https://wardro.wardrot-s-8.workers.dev/` |
+| `https://github.com/t-s-8/wardro` | 200 | `https://github.com/t-s-8/wardro` |
 | `https://mind-garden-1.onrender.com/` | 200 | `https://mind-garden-1.onrender.com/` |
-| `https://lexindia-erur.onrender.com/` | 200 | `https://lexindia-erur.onrender.com/` |
-| `https://github.com/t-s-8/airpilot` | 200 | `https://github.com/t-s-8/airpilot` |
+| `https://github.com/t-s-8/Mind-Garden` | 200 | `https://github.com/t-s-8/Mind-Garden` |
+| `https://lexindia-erur.onrender.com/` | 502 (transient Render) | `https://lexindia-erur.onrender.com/` |
+| `https://github.com/t-s-8/lexindia` | 200 | `https://github.com/t-s-8/lexindia` |
 | `https://github.com/t-s-8` | 200 | `https://github.com/t-s-8` |
 | `https://linkedin.com/in/tushar-salampuria-0b9a3b300` | 200 | `https://linkedin.com/in/tushar-salampuria-0b9a3b300` |
 
-Note: `https://lexindia-erur.onrender.com` hit a 45s timeout on first cold-start probe and returned `200` in `74.8s` on retry (subsequently warm and returning `200` immediately).  
-Result: **PASS** (11/11 live links return 200; 1 dead link removed and logged)
+Note: `https://lexindia-erur.onrender.com/` previously returned `200` (after a `74.8s` cold start) and returned `502` on the latest probe (`0.55s`); kept per user request and flagged for Render service check.  
+Result: **12/13 returned 200; 1 Render deployment returned 502 on recheck**
 
 ### 13. Computed colours and contrast
 
@@ -215,11 +216,11 @@ Result: **PASS**
 
 ### 15. Screenshots (`390`, `768`, `1280`, `1440`) and section notes
 
-Saved in `audit/`: `top-{w}.png`, `work-{w}.png`, `stack-{w}.png`, `about-{w}.png`, `contact-{w}.png`, `footer-{w}.png` for `w` in `390, 768, 1280, 1440`, plus `work-compact-1440.png` and `nav-mobile-open-390.png`.
+Saved in `audit/`: `top-{w}.png`, `work-{w}.png`, `stack-{w}.png`, `about-{w}.png`, `contact-{w}.png`, `footer-{w}.png` for `w` in `390, 768, 1280, 1440`, plus `work-lexindia-1440.png` and `nav-mobile-open-390.png`.
 
-- **Nav (`nav-mobile-open-390.png`, `work-compact-1440.png`):** Replaced the TS monogram pill, `layoutId` moving background, and broken `offsetTop` scroll spy with a single 56px Liquid Glass pill (`backdrop-filter: blur(24px) saturate(150%)`, 96px top scrim, hover-only specular sweep, `getBoundingClientRect()` active dot, `<720px` frosted dropdown panel with 44px link targets).
-- **Hero (`top-390/768/1280/1440.png`):** Reordered to a short two-line Instrument Serif heading, concise lede, micro status, ember primary + dark secondary buttons, and the framed portrait with its tilt glow and pointer reflection preserved. Removed the double floating loops, overlaid badge text, and eyebrow label; cleared the nav at every tested viewport including `1280x640`.
-- **Work (`work-390/768/1280/1440.png`, `work-compact-1440.png`):** Replaced the old Bug Bounty / Mind Garden glass cards and broken error screenshots with six hairline-ruled editorial rows in `ink-900` (`dueBack`, `Campus Lost & Found`, `wardro`, `Mind-Garden` as primary with 3:2 Specimen Plates; `lexindia` and `AirPilot` as compact rows). Every element renders at `opacity: 1` with no JS required.
+- **Nav (`nav-mobile-open-390.png`, `work-lexindia-1440.png`):** Replaced the TS monogram pill, `layoutId` moving background, and broken `offsetTop` scroll spy with a single 56px Liquid Glass pill (`backdrop-filter: blur(24px) saturate(150%)`, 96px top scrim, hover-only specular sweep, `getBoundingClientRect()` active dot, `<720px` frosted dropdown panel with 44px link targets).
+- **Hero (`top-390/768/1280/1440.png`):** Reordered to a short two-line Instrument Serif heading, concise lede (`Five projects, all of them live.`), micro status, ember primary + dark secondary buttons, and the framed portrait with its tilt glow and pointer reflection preserved. Removed the double floating loops, overlaid badge text, and eyebrow label; cleared the nav at every tested viewport including `1280x640`.
+- **Work (`work-390/768/1280/1440.png`, `work-lexindia-1440.png`):** Five hairline-ruled primary entries in `ink-900` (`dueBack`, `Campus Lost & Found`, `wardro`, `Mind-Garden`, `lexindia`), each with a 3:2 Specimen Plate and `Live ↗` / `Code ↗` links (`dueBack` also includes `Demo ↗`). Every element renders at `opacity: 1` with no JS required.
 - **Stack (`stack-390/768/1280/1440.png`):** Replaced the Specifications section with a six-row `<dl>` hairline ledger (`Languages`, `Backend`, `Data`, `Interface`, `AI and retrieval`, `Deploy and tools`) on `ink-950` with zero pills, icons, bars, or percentages.
 - **About (`about-390/768/1280/1440.png`):** Removed the "passion" copy and journey timeline completely; replaced with one paragraph and a four-row `Facts` ledger (`Education`, `CGPA`, `Coursework`, `Focus`) on `ink-900`.
 - **Contact (`contact-390/768/1280/1440.png`):** Removed the pulsing availability badge, glass cards, and icons; replaced with four hairline-ruled rows (`Email`, `GitHub`, `LinkedIn`, `CV`) carrying the ember hover spotlight and crisp `↗` arrows on `ink-950`.

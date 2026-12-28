@@ -69,7 +69,7 @@ export const projects = [
     stack: ["Cloudflare Workers", "D1", "TypeScript", "Brevo", "Playwright"],
     links: {
       live: "https://wardro.wardrot-s-8.workers.dev",
-      code: null,
+      code: "https://github.com/t-s-8/wardro",
       demo: null,
     },
     tier: "primary",
@@ -92,7 +92,7 @@ export const projects = [
     stack: ["React", "three.js", "GLB", "Node.js", "Render"],
     links: {
       live: "https://mind-garden-1.onrender.com",
-      code: null,
+      code: "https://github.com/t-s-8/Mind-Garden",
       demo: null,
     },
     tier: "primary",
@@ -103,35 +103,22 @@ export const projects = [
     index: "05",
     name: "lexindia",
     role: "Retrieval Q&A over Indian law",
-    summary:
-      "Ask about the Constitution or one of five Supreme Court judgments and get an answer with the passage it came from.",
-    description: null,
-    metrics: ["Chroma vector retrieval, Groq streaming, FastAPI and React"],
-    stack: ["Python", "FastAPI", "Chroma", "Groq", "React"],
+    summary: null,
+    description:
+      "Ask about the Constitution of India or landmark Supreme Court judgments and get a streamed answer grounded in the passages it came from. ChromaDB searches 450 live Articles and 11 judgments with local all-MiniLM-L6-v2 embeddings. A 1.2 L2 distance gate rejects off-topic questions before calling Groq, and an LRU cache keeps repeat queries fast. FastAPI and React, shipped in Docker.",
+    metrics: [
+      "450 constitutional Articles indexed",
+      "11 Supreme Court judgments",
+      "1.2 L2 relevance gate before Groq",
+      "50-entry LRU answer cache",
+    ],
+    stack: ["Python", "FastAPI", "ChromaDB", "Groq", "React", "Docker"],
     links: {
       live: "https://lexindia-erur.onrender.com",
-      code: null,
+      code: "https://github.com/t-s-8/lexindia",
       demo: null,
     },
-    tier: "secondary",
-    cover: null,
-  },
-  {
-    id: "airpilot",
-    index: "06",
-    name: "AirPilot",
-    role: "Hand gestures as a mouse",
-    summary:
-      "A Python backend reads the webcam and moves the macOS cursor from hand position, with pinch and scroll gestures mapped, and a Simulation Mode so you can try it without camera permissions. Desktop only, so there is no live link.",
-    description: null,
-    metrics: ["v1.0.0 tagged, macOS"],
-    stack: ["Python", "web front end"],
-    links: {
-      live: null,
-      code: "https://github.com/t-s-8/airpilot",
-      demo: null,
-    },
-    tier: "secondary",
+    tier: "primary",
     cover: null,
   },
 ];

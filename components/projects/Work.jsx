@@ -7,7 +7,7 @@ export default function Work() {
   return (
     <Section id="work" className="bg-ink-900">
       <SectionTitle title="Selected work" />
-      <p className="mt-3 text-meta">Six projects. Five live, all with source.</p>
+      <p className="mt-3 text-meta">Five projects. All live, all with source.</p>
 
       <div className="mt-12 border-b border-line md:mt-16">
         {projects.map((project) => (

@@ -6,7 +6,7 @@ export const profile = {
   github: "https://github.com/t-s-8",
   linkedin: "https://linkedin.com/in/tushar-salampuria-0b9a3b300",
   resumeHref: "/resume.pdf",
-  lede: "Second-year computer science student at Manipal University Jaipur. Six projects, five of them live.",
+  lede: "Second-year computer science student at Manipal University Jaipur. Five projects, all of them live.",
   status: "Jaipur, India · Open to software engineering internships",
   aboutParagraph:
     "I learn by shipping. Each of these began as a problem I could describe in one sentence and ended with a schema, a deploy and tests. This semester I am working through operating systems, networks and algorithms.",
