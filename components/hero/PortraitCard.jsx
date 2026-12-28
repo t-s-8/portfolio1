@@ -1,178 +1,120 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useMotionTemplate,
-} from "framer-motion";
+import { profile } from "@/data/profile";
 
 export default function PortraitCard() {
-  // -------------------------------
-  // Rotation
-  // -------------------------------
+  const cardRef = useRef(null);
+  const glowRef = useRef(null);
+  const reflectionRef = useRef(null);
 
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const smoothRotateX = useSpring(rotateX, {
-    stiffness: 180,
-    damping: 20,
-  });
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
 
-  const smoothRotateY = useSpring(rotateY, {
-    stiffness: 180,
-    damping: 20,
-  });
-
-  // -------------------------------
-  // Reflection
-  // -------------------------------
-
-  const lightX = useMotionValue(50);
-  const lightY = useMotionValue(50);
-
-  const smoothLightX = useSpring(lightX, {
-    stiffness: 180,
-    damping: 20,
-  });
-
-  const smoothLightY = useSpring(lightY, {
-    stiffness: 180,
-    damping: 20,
-  });
-
-  const reflection = useMotionTemplate`
-    radial-gradient(
-      circle at ${smoothLightX}% ${smoothLightY}%,
-      rgba(255,255,255,0.22),
-      transparent 35%
-    )
-  `;
-
-  // -------------------------------
-  // Mouse
-  // -------------------------------
-
-  const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-
-    const width = rect.width;
-    const height = rect.height;
-
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    rotateY.set(((x - width / 2) / width) * 12);
-    rotateX.set(-((y - height / 2) / height) * 12);
+    const rotateY = ((x - rect.width / 2) / rect.width) * 12;
+    const rotateX = -((y - rect.height / 2) / rect.height) * 12;
 
-    lightX.set((x / width) * 100);
-    lightY.set((y / height) * 100);
+    const lightX = (x / rect.width) * 100;
+    const lightY = (y / rect.height) * 100;
+
+    if (cardRef.current) {
+      cardRef.current.style.transform = `perspective(1600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    }
+
+    if (glowRef.current) {
+      glowRef.current.style.transform = `translate3d(${rotateY * 2}px, ${rotateX * 2}px, 0)`;
+    }
+
+    if (reflectionRef.current) {
+      reflectionRef.current.style.background = `radial-gradient(circle at ${lightX}% ${lightY}%, rgba(255,255,255,0.22), transparent 35%)`;
+    }
   };
 
-  const handleLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
+  const handlePointerLeave = () => {
+    if (prefersReducedMotion()) return;
 
-    lightX.set(50);
-    lightY.set(50);
+    if (cardRef.current) {
+      cardRef.current.style.transform =
+        "perspective(1600px) rotateX(0deg) rotateY(0deg) scale(1)";
+    }
+
+    if (glowRef.current) {
+      glowRef.current.style.transform = "translate3d(0px, 0px, 0px)";
+    }
+
+    if (reflectionRef.current) {
+      reflectionRef.current.style.background =
+        "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.22), transparent 35%)";
+    }
   };
 
   return (
-    <motion.div
-      animate={{
-        y: [0, -8, 0],
+    <div
+      className="relative max-w-full"
+      style={{
+        width:
+          "min(100%, calc(min(520px, calc(100svh - var(--nav-safe, 96px) - 64px)) * 0.75))",
+        aspectRatio: "3 / 4",
       }}
-      transition={{
-        duration: 6,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-      className="relative"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
-      <motion.div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleLeave}
+      <div
+        ref={cardRef}
+        className="relative h-full w-full transition-transform duration-200 ease-out motion-reduce:transition-none"
         style={{
-          rotateX: smoothRotateX,
-          rotateY: smoothRotateY,
-          transformPerspective: 1600,
+          transform: "perspective(1600px) rotateX(0deg) rotateY(0deg)",
         }}
-        whileHover={{
-          scale: 1.02,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 250,
-          damping: 22,
-        }}
-        className="relative"
       >
-        {/* Glow */}
-
-        <motion.div
-          className="pointer-events-none absolute -inset-8 rounded-[50px] bg-gradient-to-r from-blue-500/20 via-cyan-500/10 to-violet-500/20 blur-[90px]"
+        {/* Glow #3: Portrait tilt glow */}
+        <div
+          ref={glowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-8 rounded-[50px] blur-[90px] transition-transform duration-200 ease-out motion-reduce:transition-none"
           style={{
-            x: smoothRotateY,
-            y: smoothRotateX,
+            background:
+              "linear-gradient(135deg, rgba(229, 138, 99, 0.18), rgba(224, 168, 104, 0.10), transparent)",
           }}
         />
 
-        {/* Card */}
-
-        <div className="relative w-full max-w-sm sm:max-w-md mx-auto aspect-[4/5] lg:aspect-auto lg:h-[560px] lg:w-[380px] overflow-hidden rounded-[32px] sm:rounded-[42px] border border-blue-500/20 bg-white/[0.03] backdrop-blur-xl">
-
-          {/* Image */}
-
+        {/* Framed portrait plate */}
+        <div className="relative h-full w-full overflow-hidden rounded-[12px] border border-line bg-ink-850">
           <Image
-            src="/profile/portrait.png"
-            alt="Tushar"
+            src={profile.portrait}
+            alt={profile.name}
             fill
             priority
-            className="object-cover transition-transform duration-700"
+            sizes="(max-width: 1023px) 350px, 390px"
+            className="object-cover object-top"
           />
 
-          {/* Dark Overlay */}
+          {/* Subtle grounding scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-transparent"
+          />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-          {/* Cursor Reflection */}
-
-          <motion.div
+          {/* Glow #4: Portrait cursor reflection */}
+          <div
+            ref={reflectionRef}
+            aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
-              background: reflection,
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.22), transparent 35%)",
             }}
           />
-
-          {/* Glass Shine */}
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-
-          {/* Border */}
-
-          <div className="absolute inset-0 rounded-[32px] sm:rounded-[42px] border border-white/10" />
-
-          {/* Text */}
-
-          <div className="absolute bottom-6 left-6 xs:bottom-8 xs:left-8">
-
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.35em] sm:tracking-[0.45em] text-blue-400">
-              OPEN TO WORK
-            </p>
-
-            <h2 className="mt-1 xs:mt-2 text-2xl xs:text-3xl font-semibold text-white">
-              For Internships
-            </h2>
-
-            <p className="mt-1 xs:mt-2 text-xs sm:text-sm text-zinc-300">
-              Full Stack Developer • CSE Student
-            </p>
-
-          </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
