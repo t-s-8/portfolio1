@@ -1,110 +1,53 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function LoadingScreen() {
-  const [progress, setProgress] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [phase, setPhase] = useState("visible");
 
   useEffect(() => {
-    // Lock scroll on mount
-    document.body.style.overflow = "hidden";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const immediate = setTimeout(() => setPhase("done"), 0);
+      return () => clearTimeout(immediate);
+    }
 
-    // Progressive counter animation
-    const duration = 1600; // 1.6s loading time
-    const intervalTime = 20;
-    const steps = duration / intervalTime;
-    let stepCount = 0;
-
-    const timer = setInterval(() => {
-      stepCount++;
-      const t = stepCount / steps;
-      // Exponential out easing for progress numbers speed
-      const easedProgress = Math.round((1 - Math.pow(2, -10 * t)) * 100);
-
-      setProgress(Math.min(easedProgress, 100));
-
-      if (stepCount >= steps) {
-        clearInterval(timer);
-        setProgress(100);
-        setTimeout(() => {
-          setIsLoaded(true);
-          // Unlock scroll on completion
-          document.body.style.overflow = "";
-        }, 300); // Brief pause at 100%
-      }
-    }, intervalTime);
+    const fadeTimer = setTimeout(() => setPhase("fading"), 350);
+    const doneTimer = setTimeout(() => setPhase("done"), 680);
 
     return () => {
-      clearInterval(timer);
-      document.body.style.overflow = "";
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
     };
   }, []);
 
+  if (phase === "done") return null;
+
   return (
-    <AnimatePresence>
-      {!isLoaded && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{
-            y: "-100%",
-            opacity: 0,
-            transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] }, // Apple-inspired slide exit
-          }}
-          className="
-            fixed inset-0 z-[1000]
-            flex flex-col items-center justify-center
-            bg-[#030303] text-white
-          "
+    <div
+      data-loader-overlay="true"
+      aria-hidden="true"
+      className={`
+        fixed inset-0 z-[1000]
+        flex items-center justify-center
+        bg-ink-950 pointer-events-none
+        ${phase === "fading" ? "opacity-0" : "opacity-100"}
+      `}
+      style={{
+        transition: "opacity 300ms var(--ease-out)",
+      }}
+    >
+      <div className="relative flex items-center justify-center">
+        <div
+          className="absolute h-36 w-56 rounded-full blur-[48px]"
+          style={{ background: "rgba(210, 96, 58, 0.18)" }}
+        />
+        <span
+          className="relative font-display text-3xl sm:text-4xl text-paper tracking-[-0.015em]"
+          style={{ textShadow: "0 0 80px rgba(210, 96, 58, 0.18)" }}
         >
-          {/* Logo Container */}
-          <div className="relative flex flex-col items-center gap-6">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-                transition: { duration: 1.2, ease: "easeOut" },
-              }}
-              className="
-                flex h-20 w-20 items-center justify-center
-                rounded-full
-                border border-blue-500/20
-                bg-gradient-to-br
-                from-blue-500/10
-                to-transparent
-                text-2xl font-bold
-                tracking-wider
-                shadow-[0_0_80px_rgba(59,130,246,0.15)]
-              "
-            >
-              TS
-            </motion.div>
-
-            {/* Sub Text / Progress Indicator */}
-            <div className="overflow-hidden h-10 w-40 flex items-center justify-center">
-              <motion.span
-                initial={{ y: 30, opacity: 0 }}
-                animate={{
-                  y: 0,
-                  opacity: 1,
-                  transition: { delay: 0.2, duration: 0.8 },
-                }}
-                className="text-sm font-medium tracking-[0.25em] text-zinc-500"
-              >
-                {progress}%
-              </motion.span>
-            </div>
-          </div>
-
-          {/* Bottom progress bar tracking the progress state */}
-          <div 
-            className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300 ease-out" 
-            style={{ width: `${progress}%` }} 
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
+          Tushar Salampuria
+        </span>
+      </div>
+    </div>
   );
 }

@@ -1,75 +1,58 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useRef } from "react";
 
-export default function Magnetic({ children, range = 50, strength = 0.35 }) {
+export default function Magnetic({
+  children,
+  strength = 0.2,
+  maxOffset = 6,
+  className = "",
+}) {
   const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [canHover, setCanHover] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+  const isEnabled = () => {
+    if (typeof window === "undefined") return false;
+    const canHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    return canHover && !reducedMotion;
+  };
 
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setCanHover(mediaQuery.matches);
-
-    const handleChange = (e) => setCanHover(e.matches);
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handleChange);
-      return () => mediaQuery.removeEventListener("change", handleChange);
-    } else if (mediaQuery.addListener) {
-      mediaQuery.addListener(handleChange);
-      return () => mediaQuery.removeListener(handleChange);
-    }
-  }, []);
-
-  const handleMouseMove = (e) => {
-    if (!canHover || !ref.current) return;
-
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
-    
-    // Calculate coordinate centers
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
-    const distanceX = clientX - centerX;
-    const distanceY = clientY - centerY;
-
-    // Check Euclidean distance bounds
-    const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
-
-    if (distance < range) {
-      // Snap slightly towards target coordinates
-      setPosition({ x: distanceX * strength, y: distanceY * strength });
-    } else {
-      // Revert to original coordinates
-      setPosition({ x: 0, y: 0 });
+  const reset = () => {
+    if (ref.current) {
+      ref.current.style.transform = "translate3d(0px, 0px, 0)";
     }
   };
 
-  const handleMouseLeave = () => {
-    if (!canHover) return;
-    setPosition({ x: 0, y: 0 });
-  };
+  const handleMouseMove = (event) => {
+    const el = ref.current;
+    if (!el) return;
+    if (!isEnabled()) {
+      reset();
+      return;
+    }
 
-  const { x, y } = position;
+    const rect = el.getBoundingClientRect();
+    const dx = (event.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (event.clientY - (rect.top + rect.height / 2)) * strength;
+
+    const clampedX = Math.max(-maxOffset, Math.min(maxOffset, dx));
+    const clampedY = Math.max(-maxOffset, Math.min(maxOffset, dy));
+
+    el.style.transform = `translate3d(${clampedX.toFixed(2)}px, ${clampedY.toFixed(2)}px, 0)`;
+  };
 
   return (
-    <motion.div
+    <div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      animate={canHover ? { x, y } : { x: 0, y: 0 }}
-      transition={{
-        type: "spring",
-        stiffness: 150,
-        damping: 15,
-        mass: 0.1,
-      }}
-      className="w-full sm:w-auto inline-flex"
+      onMouseLeave={reset}
+      className={`inline-flex transition-transform duration-200 ease-out ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

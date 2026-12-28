@@ -1,21 +1,9 @@
-export default function SectionTitle({
-  eyebrow,
-  title,
-  description,
-}) {
+export default function SectionTitle({ label, title, sub }) {
   return (
-    <>
-      <p className="text-xs uppercase tracking-[0.5em] text-blue-400">
-        {eyebrow}
-      </p>
-
-      <h2 className="mt-6 text-5xl font-bold md:text-7xl">
-        {title}
-      </h2>
-
-      <p className="mt-8 max-w-2xl text-xl leading-9 text-zinc-400">
-        {description}
-      </p>
-    </>
+    <div>
+      {label ? <p className="text-micro text-ember mb-4">{label}</p> : null}
+      <h2 className="text-h2 text-paper max-w-[20ch]">{title}</h2>
+      {sub ? <p className="mt-4 text-lede max-w-[62ch]">{sub}</p> : null}
+    </div>
   );
 }
