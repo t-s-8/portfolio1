@@ -1,80 +1,44 @@
-"use client";
+const BASE_CLASSES =
+  "inline-flex items-center justify-center text-[0.9375rem] leading-none transition-[background-color,border-color,color,box-shadow] duration-[160ms] [transition-timing-function:var(--ease-out)] focus-visible:outline-2 focus-visible:outline-ember focus-visible:outline-offset-2 whitespace-nowrap";
 
-import { motion } from "framer-motion";
-import Magnetic from "./Magnetic";
+const VARIANT_CLASSES = {
+  primary:
+    "rounded-full px-6 py-3 bg-ember text-ink-950 font-medium hover:bg-ember-2 hover:shadow-[0_0_60px_rgba(210,96,58,0.30)]",
+  secondary:
+    "rounded-full px-6 py-3 border border-line bg-ink-850 text-paper hover:bg-ink-800 hover:border-paper-3/60",
+  ghost:
+    "px-0 py-0 rounded-none text-ember hover:text-ember-2 underline-offset-4 hover:underline",
+};
 
 export default function Button({
-  children,
   href,
+  children,
   variant = "primary",
+  external = false,
+  download,
+  className = "",
+  ...props
 }) {
-  const styles = {
-    primary:
-      "bg-white text-black hover:shadow-[0_0_60px_rgba(59,130,246,0.35)]",
+  const variantClass = VARIANT_CLASSES[variant] ?? VARIANT_CLASSES.primary;
+  const classes = `${BASE_CLASSES} ${variantClass} ${className}`.trim();
 
-    secondary:
-      "border border-white/10 bg-white/5 text-white hover:border-blue-500/40 hover:bg-white/10",
-  };
+  if (href) {
+    return (
+      <a
+        href={href}
+        download={download}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className={classes}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <Magnetic>
-      <motion.a
-        href={href}
-        whileHover={{
-          scale: 1.03,
-          y: -2,
-        }}
-        whileTap={{
-          scale: 0.98,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 350,
-          damping: 22,
-        }}
-        className={`
-          group
-          relative
-          inline-flex
-          items-center
-          justify-center
-          overflow-hidden
-          rounded-full
-          px-8
-          py-4
-          font-semibold
-          transition-all
-          duration-500
-          w-full sm:w-auto
-          focus-visible:outline-none
-          focus-visible:ring-2
-          focus-visible:ring-blue-500/70
-          focus-visible:ring-offset-2
-          focus-visible:ring-offset-black
-          ${styles[variant]}
-        `}
-      >
-        {/* Shine Effect */}
-        <span
-          className="
-            absolute
-            inset-0
-            -translate-x-full
-            bg-gradient-to-r
-            from-transparent
-            via-white/30
-            to-transparent
-            transition-transform
-            duration-700
-            group-hover:translate-x-full
-          "
-        />
-
-        {/* Button Text */}
-        <span className="relative z-10 flex items-center gap-2">
-          {children}
-        </span>
-      </motion.a>
-    </Magnetic>
+    <button type="button" className={classes} {...props}>
+      {children}
+    </button>
   );
 }

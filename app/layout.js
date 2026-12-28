@@ -1,68 +1,64 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/ui/CustomCursor";
 import Navbar from "@/components/layout/Navbar";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/shared/SmoothScroll";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Instrument_Serif({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-display-face",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const textFont = Instrument_Sans({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
+  variable: "--font-text-face",
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mono-face",
+  display: "swap",
 });
 
 export const metadata = {
-  metadataBase: new URL("https://tusharsalampuria.com"),
-  title: "Tushar Salampuria | Full Stack Developer",
-  description:
-    "Portfolio of Tushar Salampuria, a Computer Science student at Manipal University Jaipur passionate about AI, Full Stack Development, and building modern web experiences.",
-  keywords: [
-    "Tushar Salampuria",
-    "Full Stack Developer",
-    "Software Engineer Portfolio",
-    "Manipal University Jaipur",
-    "AI Developer",
-    "React Developer",
-    "Next.js Developer"
-  ],
-  authors: [{ name: "Tushar Salampuria" }],
-  creator: "Tushar Salampuria",
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-nine-flame-ovm12d8pmm.vercel.app"
+  ),
+  title: "Tushar Salampuria",
+  description: "Five projects, all live. Computer science student at Manipal University Jaipur.",
   openGraph: {
-    title: "Tushar Salampuria | Full Stack Developer",
-    description: "Portfolio of Tushar Salampuria, showcasing modern web builds, AI apps, and software engineering journey.",
+    title: "Tushar Salampuria",
+    description: "Five projects, all live. Computer science student at Manipal University Jaipur.",
     type: "website",
     locale: "en_US",
   },
+};
+
+export const viewport = {
+  colorScheme: "dark",
+  themeColor: "#0B0908",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${textFont.variable} ${monoFont.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-black text-white">
+      <head>
+        <noscript>
+          <style>{`[data-loader-overlay]{display:none!important}`}</style>
+        </noscript>
+      </head>
+      <body className="min-h-[100svh] flex flex-col bg-ink-950 text-paper-2">
         <SmoothScroll>
           <LoadingScreen />
-          <CustomCursor />
           <ScrollProgress />
           <Navbar />
           {children}

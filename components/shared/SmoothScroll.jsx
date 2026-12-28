@@ -9,42 +9,101 @@ export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    // Register ScrollTrigger plugin
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     gsap.registerPlugin(ScrollTrigger);
 
-    // Initialize Lenis smooth scroll
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Apple-style premium smooth curve
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      syncTouch: false, // Preserve native acceleration on touch devices for fluid performance
+      syncTouch: false,
     });
 
     lenisRef.current = lenis;
 
-    // Connect Lenis scroll callback to GSAP ScrollTrigger updates
     lenis.on("scroll", ScrollTrigger.update);
 
-    // Hook Lenis animation loop into GSAP ticker
     const updateGsap = (time) => {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(updateGsap);
-
-    // Disable GSAP lag smoothing to maintain lock-step synchronization with scroll frames
     gsap.ticker.lagSmoothing(0);
 
-    // Handle initial layout shifts (important for accurate ScrollTrigger calculations)
     const resizeObserver = new ResizeObserver(() => {
       ScrollTrigger.refresh();
     });
     resizeObserver.observe(document.body);
 
+    const handleAnchorClick = (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const anchor = event.target.closest?.('a[href^="#"]');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+
+      const moveFocus = (el) => {
+        if (!el) return;
+        const hadTabIndex = el.hasAttribute("tabindex");
+        if (!hadTabIndex) {
+          el.setAttribute("tabindex", "-1");
+          el.addEventListener("blur", () => el.removeAttribute("tabindex"), { once: true });
+        }
+        el.focus({ preventScroll: true });
+      };
+
+      if (href === "#top" || href === "#") {
+        event.preventDefault();
+        const topTarget = document.getElementById("top") || document.body;
+        lenis.scrollTo(0, {
+          duration: 0.45,
+          onComplete: () => moveFocus(topTarget),
+        });
+        window.history.pushState(null, "", href === "#top" ? "#top" : window.location.pathname + window.location.search);
+        return;
+      }
+
+      let target = null;
+      try {
+        target = document.querySelector(href);
+      } catch {
+        return;
+      }
+      if (!target) return;
+
+      event.preventDefault();
+      const navBottom = document.querySelector("nav")?.getBoundingClientRect().bottom ?? 72;
+      lenis.scrollTo(target, {
+        offset: -(navBottom + 4),
+        duration: 0.45,
+        onComplete: () => moveFocus(target),
+      });
+      window.history.pushState(null, "", href);
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
     return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
+      lenisRef.current = null;
       gsap.ticker.remove(updateGsap);
       resizeObserver.disconnect();
-      ScrollTrigger.killAll();
     };
   }, []);
 

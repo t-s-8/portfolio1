@@ -1,288 +1,217 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Specs", href: "#specs" },
-  { name: "Projects", href: "#projects" },
-  { name: "Journey", href: "#journey" },
-  { name: "Contact", href: "#contact" },
+  { id: "work", label: "Work", href: "#work" },
+  { id: "stack", label: "Stack", href: "#stack" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("Home");
+  const [activeId, setActiveId] = useState("");
+  const navRef = useRef(null);
 
-  const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
+  const toggleMenu = () => setIsOpen((prev) => !prev);
 
-  const handleNavClick = (name) => {
-    setActiveSection(name);
-    closeMenu();
-  };
-
-  // Prevent background scrolling on mobile when menu is open
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
-    return () => {
-      document.body.style.overflow = "";
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
     };
-  }, [isOpen]);
 
-  // Active section scroll tracking
+    const handleResize = () => {
+      if (window.innerWidth >= 720) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    let ticking = false;
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight * 0.35;
-      
-      // Bottom of page detection for Contact section
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 80
-      ) {
-        setActiveSection("Contact");
+    const updateActive = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY < 100) {
+        setActiveId("");
         return;
       }
 
-      const sections = navLinks
-        .map((link) => {
-          const el = document.querySelector(link.href);
-          if (!el) return null;
-          return {
-            name: link.name,
-            top: el.offsetTop,
-            bottom: el.offsetTop + el.offsetHeight,
-          };
-        })
-        .filter(Boolean);
+      if (window.innerHeight + scrollY >= docHeight - 40) {
+        setActiveId("contact");
+        return;
+      }
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        if (scrollPosition >= sections[i].top) {
-          setActiveSection(sections[i].name);
-          break;
+      const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 96;
+      const threshold = navBottom + 120;
+
+      let current = "";
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = link.id;
         }
+      }
+
+      setActiveId(current);
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateActive();
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
   return (
-    <div className="fixed left-1/2 top-6 z-50 -translate-x-1/2 w-full max-w-md md:max-w-fit px-4 flex flex-col gap-3 items-center pointer-events-none">
-      <motion.nav
-        initial={{
-          opacity: 0,
-          y: -40,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.9,
-          ease: "easeOut",
-        }}
-        className="w-max max-w-full pointer-events-auto"
+    <>
+      <div className="nav-scrim" aria-hidden="true" />
+
+      <nav
+        ref={navRef}
+        aria-label="Primary"
+        className="
+          fixed left-1/2 -translate-x-1/2 top-[var(--nav-top)] z-50
+          flex items-center justify-between
+          h-[var(--nav-h)] w-[min(calc(100%-32px),640px)]
+          rounded-full nav-glass
+          px-5 sm:px-6
+        "
       >
-        <div
+        <a
+          href="#top"
+          onClick={() => {
+            setActiveId("");
+            closeMenu();
+          }}
+          className="font-text font-medium text-[14px] text-paper whitespace-nowrap shrink-0 transition-colors duration-[160ms] hover:text-ember-2"
+        >
+          Tushar Salampuria
+        </a>
+
+        <div className="hidden min-[720px]:flex items-center gap-6">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => setActiveId(link.id)}
+                className={`
+                  inline-flex items-center gap-1.5 whitespace-nowrap
+                  font-mono text-[13px]
+                  transition-colors duration-[160ms]
+                  ${isActive ? "text-paper" : "text-paper-3 hover:text-paper"}
+                `}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1 w-1 rounded-full bg-ember shrink-0 transition-opacity duration-[160ms] ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <span>{link.label}</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleMenu}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav-panel"
           className="
-            flex items-center gap-4 sm:gap-8
-            rounded-full
-            border border-white/10
-            bg-black/40
-            px-4 py-2 sm:px-6 sm:py-2.5
-            backdrop-blur-3xl
-            shadow-[0_20px_80px_rgba(0,0,0,0.45)]
+            flex min-[720px]:hidden
+            min-h-[40px] min-w-[40px]
+            items-center justify-center
+            rounded-full text-paper
+            hover:text-ember-2
+            transition-colors duration-[160ms]
+            cursor-pointer
           "
         >
-          {/* Logo */}
-          <motion.a
-            href="#home"
-            aria-label="Tushar Salampuria - Home"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => handleNavClick("Home")}
+          {isOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
+        </button>
+      </nav>
+
+      {isOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={closeMenu}
+            className="fixed inset-0 z-40 bg-ink-950/60 min-[720px]:hidden"
+          />
+          <div
+            id="mobile-nav-panel"
             className="
-              flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center
-              rounded-full
-              border border-blue-500/20
-              bg-gradient-to-br
-              from-blue-500/20
-              to-transparent
-              font-bold
-              text-white
-              text-sm sm:text-base
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-blue-500
-              focus-visible:ring-offset-2
-              focus-visible:ring-offset-black
+              fixed left-1/2 -translate-x-1/2 top-[calc(var(--nav-top)+var(--nav-h)+10px)] z-50
+              w-[min(calc(100%-32px),640px)]
+              rounded-[12px] nav-glass
+              p-2 flex flex-col
+              min-[720px]:hidden
             "
           >
-            TS
-          </motion.a>
-
-          {/* Desktop Links (Visible from md breakpoint upwards) */}
-          <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.name;
+              const isActive = activeId === link.id;
               return (
-                <motion.a
-                  key={link.name}
+                <a
+                  key={link.id}
                   href={link.href}
-                  whileHover={{ y: -1 }}
-                  onClick={() => handleNavClick(link.name)}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => {
+                    setActiveId(link.id);
+                    closeMenu();
+                  }}
                   className={`
-                    relative
-                    rounded-full
-                    px-4
-                    py-2
-                    text-sm
-                    font-medium
-                    transition-colors
-                    duration-300
-                    focus-visible:outline-none
-                    focus-visible:ring-1
-                    focus-visible:ring-blue-500
-                    ${isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200"}
+                    flex min-h-[44px] items-center gap-2.5
+                    rounded-[8px] px-4
+                    font-mono text-[13px] whitespace-nowrap
+                    transition-colors duration-[160ms]
+                    ${isActive ? "text-paper" : "text-paper-3 hover:text-paper"}
                   `}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 z-0 rounded-full border border-white/10 bg-white/5"
-                    />
-                  )}
-                  <span className="relative z-10">{link.name}</span>
-                </motion.a>
+                  <span
+                    aria-hidden="true"
+                    className={`h-1 w-1 rounded-full bg-ember shrink-0 transition-opacity duration-[160ms] ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                  <span>{link.label}</span>
+                </a>
               );
             })}
           </div>
-
-          {/* Hamburger Toggle (Visible on screens < md) */}
-          <button
-            onClick={toggleMenu}
-            className="
-              flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center
-              rounded-full
-              border border-white/10
-              bg-white/5
-              text-zinc-300
-              hover:text-white
-              hover:bg-white/10
-              focus:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-blue-500
-              md:hidden
-              transition-colors
-              duration-300
-              cursor-pointer
-            "
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </motion.nav>
-
-      {/* Mobile Drawer & Backdrop */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={closeMenu}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm md:hidden pointer-events-auto -z-10"
-            />
-            <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.96 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="
-                w-full
-                flex
-                flex-col gap-1.5
-                rounded-[2rem]
-                border border-white/10
-                bg-black/85
-                p-3.5
-                backdrop-blur-3xl
-                shadow-[0_20px_80px_rgba(0,0,0,0.7)]
-                md:hidden
-                pointer-events-auto
-              "
-            >
-              {navLinks.map((link, idx) => {
-                const isActive = activeSection === link.name;
-                return (
-                  <motion.a
-                    key={link.name}
-                    href={link.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.03 }}
-                    onClick={() => handleNavClick(link.name)}
-                    className={`
-                      flex w-full items-center justify-between
-                      rounded-2xl
-                      px-5
-                      py-3.5
-                      text-base
-                      font-medium
-                      transition-all
-                      duration-300
-                      hover:bg-white/5
-                      focus-visible:outline-none
-                      focus-visible:bg-white/10
-                      ${
-                        isActive
-                          ? "text-white bg-white/10 pl-7 font-semibold"
-                          : "text-zinc-400 hover:text-white hover:pl-6"
-                      }
-                    `}
-                  >
-                    <span>{link.name}</span>
-                    {isActive ? (
-                      <motion.span
-                        layoutId="activeNavMobileIndicator"
-                        className="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.6)]"
-                      />
-                    ) : (
-                      <span className="text-blue-400 text-xs opacity-30">●</span>
-                    )}
-                  </motion.a>
-                );
-              })}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </div>
+        </>
+      )}
+    </>
   );
 }
